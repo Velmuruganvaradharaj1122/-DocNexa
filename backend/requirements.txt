@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+mysqlclient>=2.2,<3
+python-dotenv>=1.0,<2
+drf-spectacular>=0.28,<1
+django-storages[azure]>=1.14,<2
+celery[redis]>=5.5,<6
+gunicorn>=23,<24; platform_system != "Windows"
+pypdf>=5,<7
+Pillow>=11,<13

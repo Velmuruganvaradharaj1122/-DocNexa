@@ -1,0 +1,12 @@
+.env
+backend/.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+backend/private_storage/
+backend/staticfiles/
+backend/private_storage/
+backend/local_test.sqlite3
+backend/celerybeat-schedule*

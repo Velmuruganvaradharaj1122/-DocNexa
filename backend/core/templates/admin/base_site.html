@@ -1,0 +1,284 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('DocNexa DMS Admin') }}{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="DocNexa-admin-brand">
+    <span class="DocNexa-admin-badge">W</span>
+    <span>{{ site_header|default:_('DocNexa DMS Administration') }}</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block userlinks %}
+  <a href="/" class="DocNexa-back-dms">Back to DMS</a> /
+  {{ block.super }}
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  :root {
+    --primary: #102d3d;
+    --secondary: #13766f;
+    --accent: #7ed2c7;
+    --primary-fg: #ffffff;
+    --body-fg: #173441;
+    --body-bg: #f3f7f8;
+    --body-quiet-color: #687e88;
+    --body-loud-color: #102d3d;
+    --header-color: #ffffff;
+    --header-bg: #102d3d;
+    --header-link-color: #d7e6ec;
+    --breadcrumbs-fg: #4b6470;
+    --breadcrumbs-link-fg: #13766f;
+    --breadcrumbs-bg: #ffffff;
+    --link-fg: #13766f;
+    --link-hover-color: #0e625d;
+    --link-selected-fg: #0e625d;
+    --hairline-color: #dce6e9;
+    --border-color: #dce6e9;
+    --darkened-bg: #f8fbfb;
+    --selected-bg: #e6f3f1;
+    --selected-row: #eaf5f3;
+    --button-fg: #ffffff;
+    --button-bg: #13766f;
+    --button-hover-bg: #0e625d;
+    --default-button-bg: #13766f;
+    --default-button-hover-bg: #0e625d;
+    --close-button-bg: #687e88;
+    --close-button-hover-bg: #4b6470;
+    --delete-button-bg: #b83a41;
+    --delete-button-hover-bg: #972b31;
+    --object-tools-fg: #ffffff;
+    --object-tools-bg: #13766f;
+    --object-tools-hover-bg: #0e625d;
+    --font-family-primary: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--body-bg);
+    color: var(--body-fg);
+    font-family: var(--font-family-primary);
+  }
+
+  #header {
+    background: #102d3d;
+    border-bottom: 3px solid #13766f;
+    padding: 12px 24px;
+    min-height: 56px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgb(16 45 61 / 14%);
+  }
+
+  #user-tools {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .DocNexa-admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .DocNexa-admin-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #13766f;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .DocNexa-back-dms {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #13766f;
+    color: #fff !important;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+
+  .DocNexa-back-dms:hover {
+    background: #0e625d;
+  }
+
+  div.breadcrumbs {
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+
+  #nav-sidebar {
+    background: #fff;
+    border-right: 1px solid var(--border-color);
+  }
+
+  #nav-sidebar .current-model {
+    background: #eaf5f3;
+  }
+
+  #nav-sidebar .current-app .section:link,
+  #nav-sidebar .current-app .section:visited {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  #content {
+    padding: 24px;
+  }
+
+  .module,
+  #changelist,
+  #content-related .module {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgb(16 45 61 / 5%);
+    overflow: hidden;
+  }
+
+  .module h2,
+  .module caption,
+  .inline-group h2 {
+    background: #102d3d;
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .button,
+  input[type="submit"],
+  input[type="button"],
+  .submit-row input,
+  a.button,
+  .object-tools a {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 8px 14px;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
+  select {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #13766f;
+    outline: 2px solid rgb(19 118 111 / 18%);
+  }
+
+  #result_list tbody tr:hover {
+    background: #f3f9f8;
+  }
+
+  .dashboard #content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .dashboard #content-main,
+  .dashboard #content-related {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+  }
+
+  .dashboard .module table {
+    width: 100%;
+    display: block;
+  }
+
+  .dashboard .module table caption {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dashboard .module table tbody {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .dashboard .module table tr {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: #f8fbfb;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .dashboard .module table tr:hover {
+    border-color: #13766f;
+    box-shadow: 0 4px 12px rgb(19 118 111 / 10%);
+  }
+
+  .dashboard .module table th,
+  .dashboard .module table td {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    width: auto;
+  }
+
+  .dashboard .module table th a {
+    font-size: 14px;
+    font-weight: 700;
+    color: #102d3d;
+  }
+
+  @media (max-width: 1024px) {
+    .dashboard .module table tbody {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dashboard .module table tbody {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}

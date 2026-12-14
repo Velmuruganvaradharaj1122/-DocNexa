@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --mask: #0f172a;
+      --text: white;
+      --text-muted: #94a3b8;
+      --arrow: #64748b;
+      --color-primary-fill: rgba(8,51,68,0.4);
+      --color-primary-stroke: #22d3ee;
+      --color-secondary-fill: rgba(6,78,59,0.4);
+      --color-secondary-stroke: #34d399;
+      --color-tertiary-fill: rgba(76,29,149,0.4);
+      --color-tertiary-stroke: #a78bfa;
+      --color-accent-fill: rgba(120,53,15,0.3);
+      --color-accent-stroke: #fbbf24;
+      --color-alert-fill: rgba(136,19,55,0.4);
+      --color-alert-stroke: #fb7185;
+      --color-neutral-fill: rgba(30,41,59,0.5);
+      --color-neutral-stroke: #94a3b8;
+      --color-highlight-fill: rgba(59,130,246,0.3);
+      --color-highlight-stroke: #60a5fa;
+    }
+    text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--arrow)"/>
+    </marker>
+    <marker id="arrow-primary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-primary-stroke)"/>
+    </marker>
+    <marker id="arrow-secondary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-secondary-stroke)"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- Region Boundaries -->
+  <rect x="30" y="90" width="380" height="310" rx="12" fill="none" stroke="var(--color-primary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="44" y="109" fill="var(--color-primary-stroke)" font-size="9" font-weight="600">DocumentDetail.tsx (Split View)</text>
+
+  <rect x="460" y="90" width="240" height="310" rx="12" fill="none" stroke="var(--color-secondary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="474" y="109" fill="var(--color-secondary-stroke)" font-size="9" font-weight="600">Django API (core/dms.py)</text>
+
+  <rect x="740" y="90" width="210" height="310" rx="12" fill="none" stroke="var(--color-tertiary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="754" y="109" fill="var(--color-tertiary-stroke)" font-size="9" font-weight="600">Persistence</text>
+
+  <!-- Arrows -->
+  <line x1="385" y1="165" x2="480" y2="165" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="432" y="155" fill="var(--text-muted)" font-size="8" text-anchor="middle">GET /documents/:id/</text>
+
+  <line x1="385" y1="335" x2="480" y2="335" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="432" y="325" fill="var(--text-muted)" font-size="8" text-anchor="middle">?preview=1 / archive</text>
+
+  <line x1="680" y1="165" x2="765" y2="165" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="680" y1="255" x2="765" y2="255" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="680" y1="335" x2="765" y2="335" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Left Pane: 5 Tabs -->
+  <rect x="50" y="135" width="160" height="240" rx="6" fill="var(--mask)"/>
+  <rect x="50" y="135" width="160" height="240" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="130" y="160" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">5-Tab Editor</text>
+  <text x="130" y="185" fill="var(--text-muted)" font-size="9" text-anchor="middle">1. Details + ACLs</text>
+  <text x="130" y="210" fill="var(--text-muted)" font-size="9" text-anchor="middle">2. Contents (OCR)</text>
+  <text x="130" y="235" fill="var(--text-muted)" font-size="9" text-anchor="middle">3. Metadata (SHA256)</text>
+  <text x="130" y="260" fill="var(--text-muted)" font-size="9" text-anchor="middle">4. Notes</text>
+  <text x="130" y="285" fill="var(--color-highlight-stroke)" font-size="9" font-weight="600" text-anchor="middle">5. Duplicates [N]</text>
+  <text x="130" y="340" fill="var(--text-muted)" font-size="8" text-anchor="middle">+ Ask Bijili Button</text>
+
+  <!-- Right Pane: Preview -->
+  <rect x="235" y="135" width="150" height="240" rx="6" fill="var(--mask)"/>
+  <rect x="235" y="135" width="150" height="240" rx="6" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/>
+  <text x="310" y="165" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">PDF Preview</text>
+  <text x="310" y="185" fill="var(--text-muted)" font-size="9" text-anchor="middle">Auto-loaded iframe</text>
+  <text x="310" y="205" fill="var(--text-muted)" font-size="8" text-anchor="middle">Version selector</text>
+
+  <!-- Backend Boxes -->
+  <rect x="480" y="135" width="200" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="480" y="135" width="200" height="60" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="580" y="160" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">document() GET</text>
+  <text x="580" y="176" fill="var(--text-muted)" font-size="9" text-anchor="middle">file_meta + text + notes</text>
+
+  <rect x="480" y="225" width="200" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="480" y="225" width="200" height="60" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="580" y="250" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Duplicate Finder</text>
+  <text x="580" y="266" fill="var(--text-muted)" font-size="9" text-anchor="middle">visible(u) + SHA256 match</text>
+
+  <rect x="480" y="305" width="200" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="480" y="305" width="200" height="60" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="580" y="330" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">download() Stream</text>
+  <text x="580" y="346" fill="var(--text-muted)" font-size="9" text-anchor="middle">Original / Archive PDF</text>
+
+  <!-- Storage -->
+  <g transform="translate(765, 135)">
+    <rect x="0" y="10" width="160" height="60" rx="2" fill="var(--mask)"/>
+    <ellipse cx="80" cy="10" rx="80" ry="10" fill="var(--mask)"/>
+    <ellipse cx="80" cy="70" rx="80" ry="10" fill="var(--mask)"/>
+    <rect x="0" y="10" width="160" height="60" fill="var(--color-tertiary-fill)"/>
+    <ellipse cx="80" cy="10" rx="80" ry="10" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <ellipse cx="80" cy="70" rx="80" ry="10" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <line x1="0" y1="10" x2="0" y2="70" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <line x1="160" y1="10" x2="160" y2="70" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="80" y="42" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">MySQL 8</text>
+    <text x="80" y="56" fill="var(--text-muted)" font-size="8" text-anchor="middle">Version.checksum + text</text>
+  </g>
+
+  <rect x="765" y="305" width="160" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="765" y="305" width="160" height="60" rx="6" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+  <text x="845" y="330" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Private Storage</text>
+  <text x="845" y="346" fill="var(--text-muted)" font-size="9" text-anchor="middle">originals/ + archives/</text>
+
+  <!-- Legend -->
+  <g transform="translate(30, 430)">
+    <rect x="0" y="0" width="920" height="54" rx="8" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1"/>
+    <rect x="20" y="18" width="16" height="16" rx="3" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="44" y="30" fill="var(--text)" font-size="9">Tabbed Editor</text>
+    <rect x="175" y="18" width="16" height="16" rx="3" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/>
+    <text x="199" y="30" fill="var(--text)" font-size="9">PDF Preview</text>
+    <rect x="325" y="18" width="16" height="16" rx="3" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="349" y="30" fill="var(--text)" font-size="9">DRF Endpoints</text>
+    <rect x="485" y="18" width="16" height="16" rx="3" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="509" y="30" fill="var(--text)" font-size="9">MySQL (SHA256 Index)</text>
+    <rect x="690" y="18" width="16" height="16" rx="3" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+    <text x="714" y="30" fill="var(--text)" font-size="9">File Storage</text>
+  </g>
+
+  <text x="30" y="42" fill="var(--text)" font-size="16" font-weight="700">DocNexa-DMS — Document Detail Split &amp; Tabs Architecture</text>
+  <text x="30" y="62" fill="var(--text-muted)" font-size="10">Details · Contents · Metadata (SHA256/Size/MIME) · Notes · Duplicates + Live PDF Preview</text>
+</svg>

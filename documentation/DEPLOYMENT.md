@@ -1,0 +1,14 @@
+# Direct server deployment (Linux, no Docker)
+
+Example target: Ubuntu LTS, same-origin Nginx, Gunicorn bound to loopback, MySQL on a restricted network, Redis on a restricted network. Replace domain, paths, service account and certificate paths in examples. Windows production would require a different WSGI/service configuration.
+
+1. Install Python 3.12, venv, MySQL client development headers, compiler, pkg-config, Node.js 22, Nginx, Redis, and MySQL Server or connect to a managed MySQL database. Create a dedicated unprivileged OS account `DocNexa-dms`. Use separate environment databases and database credentials. Provision a production database and a limited account with schema migration permissions only when needed.
+2. Place source under `/opt/DocNexa-dms`, set ownership and permissions; create backend `.venv` and install requirements. Keep backend `.env` readable only by the service account. Set `DJANGO_DEBUG=false`, a unique strong `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS` to the actual DNS name and `CSRF_TRUSTED_ORIGINS` to the actual HTTPS origin. Set DB variables and private `REDIS_URL`. Redis must not be exposed publicly.
+3. For Azure storage set `STORAGE_BACKEND=azure`, `AZURE_STORAGE_CONNECTION_STRING` and `AZURE_STORAGE_CONTAINER`. Provision a private container with public access disabled; store credentials securely and rotate them. No uploads are implemented yet. Local storage must be private and not served by Nginx.
+4. Run `python manage.py migrate`, `python manage.py collectstatic --noinput`, `python manage.py check --deploy` and `python manage.py createsuperuser` from backend using the service environment. Fix deployment warnings before release.
+5. Run `npm install` then `npm run build` in frontend. Serve `dist` and collected static files as read-only assets. Generate and review dependency lockfiles and scan dependencies before production deployment.
+6. Adapt `deployment/DocNexa-dms.service` and install it under `/etc/systemd/system/`. Run `sudo systemctl daemon-reload`, `sudo systemctl enable --now DocNexa-dms`. Inspect with `journalctl -u DocNexa-dms`.
+7. Provision TLS certificates, adapt `deployment/nginx.conf`, install it as a site, test `sudo nginx -t` and reload Nginx. Ensure the reverse proxy overwrites X-Forwarded-Proto and the backend is not directly reachable. Add organization-approved WAF, rate limits, alerting and CSP after compatibility testing. Restrict administrative access according to IT policy.
+8. Verify login, logout, CSRF, regular-user and admin access, restart behavior, MySQL backup and restoration. Monitor errors and service health. No Celery service is needed for Phase 1; introduce it with the OCR module.
+
+The examples are not an automated deployment and have not been tested against a real server. Backup database and private storage independently, and validate recovery. Configure retention according to approved company policy.

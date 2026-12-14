@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --mask: #0f172a;
+      --text: white;
+      --text-muted: #94a3b8;
+      --arrow: #64748b;
+      --color-primary-fill: rgba(8,51,68,0.4);
+      --color-primary-stroke: #22d3ee;
+      --color-secondary-fill: rgba(6,78,59,0.4);
+      --color-secondary-stroke: #34d399;
+      --color-tertiary-fill: rgba(76,29,149,0.4);
+      --color-tertiary-stroke: #a78bfa;
+      --color-neutral-fill: rgba(30,41,59,0.5);
+      --color-neutral-stroke: #94a3b8;
+    }
+    text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow-primary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-primary-stroke)"/>
+    </marker>
+    <marker id="arrow-secondary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-secondary-stroke)"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <rect x="30" y="90" width="270" height="300" rx="12" fill="none" stroke="var(--color-primary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="44" y="109" fill="var(--color-primary-stroke)" font-size="9" font-weight="600">AdministrationPage (AdminPages.tsx)</text>
+
+  <rect x="360" y="90" width="270" height="300" rx="12" fill="none" stroke="var(--color-secondary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="374" y="109" fill="var(--color-secondary-stroke)" font-size="9" font-weight="600">Superuser API (core/dms.py)</text>
+
+  <rect x="690" y="90" width="240" height="300" rx="12" fill="none" stroke="var(--color-tertiary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="704" y="109" fill="var(--color-tertiary-stroke)" font-size="9" font-weight="600">Existing Models (MySQL)</text>
+
+  <line x1="275" y1="155" x2="385" y2="155" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="330" y="145" fill="var(--text-muted)" font-size="8" text-anchor="middle">/api/v1/admin/overview/</text>
+
+  <line x1="275" y1="240" x2="385" y2="240" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="330" y="230" fill="var(--text-muted)" font-size="8" text-anchor="middle">/api/v1/admin/users/</text>
+
+  <line x1="275" y1="325" x2="385" y2="325" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="330" y="315" fill="var(--text-muted)" font-size="8" text-anchor="middle">/api/v1/admin/groups/</text>
+
+  <line x1="605" y1="155" x2="725" y2="155" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="605" y1="240" x2="725" y2="240" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="605" y1="325" x2="725" y2="325" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+
+  <!-- UI Boxes -->
+  <rect x="55" y="128" width="220" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="128" width="220" height="54" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="165" y="151" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">System Overview Cards</text>
+  <text x="165" y="167" fill="var(--text-muted)" font-size="9" text-anchor="middle">Users · Docs · OCR · Approvals</text>
+
+  <rect x="55" y="213" width="220" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="213" width="220" height="54" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="165" y="236" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Users Table + Search</text>
+  <text x="165" y="252" fill="var(--text-muted)" font-size="9" text-anchor="middle">Filter · Roles · Reset Password</text>
+
+  <rect x="55" y="298" width="220" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="298" width="220" height="54" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="165" y="321" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Groups Management</text>
+  <text x="165" y="337" fill="var(--text-muted)" font-size="9" text-anchor="middle">Create · Assign Members · Delete</text>
+
+  <!-- API Boxes -->
+  <rect x="385" y="128" width="220" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="385" y="128" width="220" height="54" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="495" y="151" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">admin_overview()</text>
+  <text x="495" y="167" fill="var(--text-muted)" font-size="9" text-anchor="middle">Aggregate Counts</text>
+
+  <rect x="385" y="213" width="220" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="385" y="213" width="220" height="54" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="495" y="236" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">admin_users()</text>
+  <text x="495" y="252" fill="var(--text-muted)" font-size="9" text-anchor="middle">CRUD + Password Reset</text>
+
+  <rect x="385" y="298" width="220" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="385" y="298" width="220" height="54" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="495" y="321" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">admin_groups()</text>
+  <text x="495" y="337" fill="var(--text-muted)" font-size="9" text-anchor="middle">Group CRUD + Members</text>
+
+  <!-- DB Boxes -->
+  <rect x="725" y="128" width="170" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="725" y="128" width="170" height="54" rx="6" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+  <text x="810" y="151" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Document &amp; Approval</text>
+  <text x="810" y="167" fill="var(--text-muted)" font-size="9" text-anchor="middle">Queue &amp; Status Counts</text>
+
+  <rect x="725" y="213" width="170" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="725" y="213" width="170" height="54" rx="6" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+  <text x="810" y="236" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">User + Profile</text>
+  <text x="810" y="252" fill="var(--text-muted)" font-size="9" text-anchor="middle">Auth &amp; Departments</text>
+
+  <rect x="725" y="298" width="170" height="54" rx="6" fill="var(--mask)"/>
+  <rect x="725" y="298" width="170" height="54" rx="6" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+  <text x="810" y="321" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">auth.Group</text>
+  <text x="810" y="337" fill="var(--text-muted)" font-size="9" text-anchor="middle">Group Memberships</text>
+
+  <g transform="translate(30, 415)">
+    <rect x="0" y="0" width="900" height="54" rx="8" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1"/>
+    <rect x="20" y="18" width="16" height="16" rx="3" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="44" y="30" fill="var(--text)" font-size="9">React Admin UI</text>
+    <rect x="190" y="18" width="16" height="16" rx="3" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="214" y="30" fill="var(--text)" font-size="9">Superuser DRF Endpoints</text>
+    <rect x="420" y="18" width="16" height="16" rx="3" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="444" y="30" fill="var(--text)" font-size="9">Existing Django / MySQL Models</text>
+  </g>
+
+  <text x="30" y="42" fill="var(--text)" font-size="16" font-weight="700">DocNexa-DMS — Expanded Administration Page</text>
+  <text x="30" y="62" fill="var(--text-muted)" font-size="10">System Overview Cards · User Search &amp; Password Reset · Groups Management</text>
+</svg>

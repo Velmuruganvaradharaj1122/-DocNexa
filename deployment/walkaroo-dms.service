@@ -1,0 +1,17 @@
+[Unit]
+Description=DocNexa DMS Django API
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=DocNexa-dms
+Group=DocNexa-dms
+WorkingDirectory=/opt/DocNexa-dms/backend
+EnvironmentFile=/opt/DocNexa-dms/backend/.env
+ExecStart=/opt/DocNexa-dms/backend/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 --timeout 30 --access-logfile -
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0027
+[Install]
+WantedBy=multi-user.target

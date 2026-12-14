@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-grid: #e2e8f0;
+      --mask: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --arrow: #64748b;
+      --color-primary-fill: rgba(6,182,212,0.12);
+      --color-primary-stroke: #0891b2;
+      --color-secondary-fill: rgba(5,150,105,0.12);
+      --color-secondary-stroke: #059669;
+      --color-tertiary-fill: rgba(124,58,237,0.12);
+      --color-tertiary-stroke: #7c3aed;
+      --color-alert-fill: rgba(225,29,72,0.12);
+      --color-alert-stroke: #e11d48;
+      --color-neutral-fill: rgba(100,116,139,0.12);
+      --color-neutral-stroke: #64748b;
+    }
+    text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--arrow)"/>
+    </marker>
+    <marker id="arrow-primary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-primary-stroke)"/>
+    </marker>
+    <marker id="arrow-secondary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-secondary-stroke)"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <rect x="30" y="90" width="250" height="270" rx="12" fill="none" stroke="var(--color-primary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="44" y="109" fill="var(--color-primary-stroke)" font-size="9" font-weight="600">React SPA (AdminPages.tsx)</text>
+
+  <rect x="340" y="90" width="290" height="270" rx="12" fill="none" stroke="var(--color-secondary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="354" y="109" fill="var(--color-secondary-stroke)" font-size="9" font-weight="600">DRF Superuser API (core/dms.py)</text>
+
+  <rect x="690" y="90" width="240" height="270" rx="12" fill="none" stroke="var(--color-tertiary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="704" y="109" fill="var(--color-tertiary-stroke)" font-size="9" font-weight="600">Existing Models (MySQL)</text>
+
+  <line x1="255" y1="165" x2="365" y2="165" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="310" y="155" fill="var(--text-muted)" font-size="8" text-anchor="middle">/api/v1/admin/users/</text>
+
+  <line x1="255" y1="275" x2="365" y2="275" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="310" y="265" fill="var(--text-muted)" font-size="8" text-anchor="middle">/api/v1/workflows/</text>
+
+  <line x1="605" y1="165" x2="725" y2="165" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="605" y1="275" x2="725" y2="275" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+
+  <rect x="55" y="135" width="200" height="65" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="135" width="200" height="65" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="155" y="162" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Administration Page</text>
+  <text x="155" y="179" fill="var(--text-muted)" font-size="9" text-anchor="middle">Users · Profiles · Roles</text>
+
+  <rect x="55" y="245" width="200" height="65" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="245" width="200" height="65" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="155" y="272" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Workflows Page</text>
+  <text x="155" y="289" fill="var(--text-muted)" font-size="9" text-anchor="middle">Rules · Keywords · Approvers</text>
+
+  <rect x="365" y="135" width="240" height="65" rx="6" fill="var(--mask)"/>
+  <rect x="365" y="135" width="240" height="65" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="485" y="162" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">admin_users() View</text>
+  <text x="485" y="179" fill="var(--text-muted)" font-size="9" text-anchor="middle">is_superuser · Create/Toggle</text>
+
+  <rect x="365" y="245" width="240" height="65" rx="6" fill="var(--mask)"/>
+  <rect x="365" y="245" width="240" height="65" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="485" y="272" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">workflows() View</text>
+  <text x="485" y="289" fill="var(--text-muted)" font-size="9" text-anchor="middle">is_superuser · CRUD + Toggle</text>
+
+  <g transform="translate(725, 130)">
+    <rect x="0" y="10" width="170" height="55" rx="2" fill="var(--mask)"/>
+    <ellipse cx="85" cy="10" rx="85" ry="10" fill="var(--mask)"/>
+    <ellipse cx="85" cy="65" rx="85" ry="10" fill="var(--mask)"/>
+    <rect x="0" y="10" width="170" height="55" fill="var(--color-tertiary-fill)"/>
+    <ellipse cx="85" cy="10" rx="85" ry="10" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <ellipse cx="85" cy="65" rx="85" ry="10" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <line x1="0" y1="10" x2="0" y2="65" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <line x1="170" y1="10" x2="170" y2="65" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="85" y="38" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">User + Profile</text>
+    <text x="85" y="53" fill="var(--text-muted)" font-size="8" text-anchor="middle">Department &amp; Active State</text>
+  </g>
+
+  <g transform="translate(725, 240)">
+    <rect x="0" y="10" width="170" height="55" rx="2" fill="var(--mask)"/>
+    <ellipse cx="85" cy="10" rx="85" ry="10" fill="var(--mask)"/>
+    <ellipse cx="85" cy="65" rx="85" ry="10" fill="var(--mask)"/>
+    <rect x="0" y="10" width="170" height="55" fill="var(--color-tertiary-fill)"/>
+    <ellipse cx="85" cy="10" rx="85" ry="10" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <ellipse cx="85" cy="65" rx="85" ry="10" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <line x1="0" y1="10" x2="0" y2="65" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <line x1="170" y1="10" x2="170" y2="65" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="85" y="38" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Workflow</text>
+    <text x="85" y="53" fill="var(--text-muted)" font-size="8" text-anchor="middle">Keyword · Type · Tag · Approvers</text>
+  </g>
+
+  <g transform="translate(30, 395)">
+    <rect x="0" y="0" width="900" height="54" rx="8" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1"/>
+    <rect x="20" y="18" width="16" height="16" rx="3" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="44" y="30" fill="var(--text)" font-size="9">In-App React Pages (No /admin/ Redirect)</text>
+    <rect x="330" y="18" width="16" height="16" rx="3" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="354" y="30" fill="var(--text)" font-size="9">Superuser-Gated REST Endpoints</text>
+    <rect x="615" y="18" width="16" height="16" rx="3" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="639" y="30" fill="var(--text)" font-size="9">Zero New DB Tables</text>
+  </g>
+
+  <text x="30" y="42" fill="var(--text)" font-size="16" font-weight="700">DocNexa-DMS — Native Administration &amp; Workflows Architecture</text>
+  <text x="30" y="62" fill="var(--text-muted)" font-size="10">Replaces /admin/ navigation with native DocNexa React pages</text>
+</svg>

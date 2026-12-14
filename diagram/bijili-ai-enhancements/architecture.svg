@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --mask: #0f172a;
+      --text: white;
+      --text-muted: #94a3b8;
+      --arrow: #64748b;
+      --color-primary-fill: rgba(8,51,68,0.4);
+      --color-primary-stroke: #22d3ee;
+      --color-secondary-fill: rgba(6,78,59,0.4);
+      --color-secondary-stroke: #34d399;
+      --color-tertiary-fill: rgba(76,29,149,0.4);
+      --color-tertiary-stroke: #a78bfa;
+      --color-accent-fill: rgba(120,53,15,0.3);
+      --color-accent-stroke: #fbbf24;
+      --color-neutral-fill: rgba(30,41,59,0.5);
+      --color-neutral-stroke: #94a3b8;
+    }
+    text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow-primary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-primary-stroke)"/>
+    </marker>
+    <marker id="arrow-secondary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-secondary-stroke)"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <rect x="30" y="90" width="230" height="300" rx="12" fill="none" stroke="var(--color-primary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="44" y="109" fill="var(--color-primary-stroke)" font-size="9" font-weight="600">Bijili UI (Bot.tsx)</text>
+
+  <rect x="310" y="90" width="320" height="300" rx="12" fill="none" stroke="var(--color-secondary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="324" y="109" fill="var(--color-secondary-stroke)" font-size="9" font-weight="600">Enhanced Pure Python Engine (bot.py)</text>
+
+  <rect x="680" y="90" width="250" height="300" rx="12" fill="none" stroke="var(--color-tertiary-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="694" y="109" fill="var(--color-tertiary-stroke)" font-size="9" font-weight="600">DMS Data &amp; Auto-Enrichment</text>
+
+  <line x1="235" y1="160" x2="340" y2="160" stroke="var(--color-primary-stroke)" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="287" y="150" fill="var(--text-muted)" font-size="8" text-anchor="middle">NL Query / Chip</text>
+
+  <line x1="470" y1="190" x2="470" y2="220" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="470" y1="275" x2="470" y2="305" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+
+  <line x1="600" y1="160" x2="710" y2="160" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="600" y1="248" x2="710" y2="248" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+  <line x1="600" y1="335" x2="710" y2="335" stroke="var(--color-secondary-stroke)" stroke-width="1.5" marker-end="url(#arrow-secondary)"/>
+
+  <!-- UI -->
+  <rect x="55" y="130" width="180" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="130" width="180" height="60" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="145" y="155" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Quick Prompt Chips</text>
+  <text x="145" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">Expiring · Approvals · Dates</text>
+
+  <rect x="55" y="235" width="180" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="55" y="235" width="180" height="60" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="145" y="260" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Grounded Reply</text>
+  <text x="145" y="276" fill="var(--text-muted)" font-size="9" text-anchor="middle">Excerpts + Doc Links</text>
+
+  <!-- Engine -->
+  <rect x="340" y="130" width="260" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="340" y="130" width="260" height="60" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="470" y="155" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Intent &amp; Filter Router</text>
+  <text x="470" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">Expiry · Approvals · Tags · Meta</text>
+
+  <rect x="340" y="220" width="260" height="55" rx="6" fill="var(--mask)"/>
+  <rect x="340" y="220" width="260" height="55" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="470" y="244" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Synonym + Stem Tokenizer</text>
+  <text x="470" y="260" fill="var(--text-muted)" font-size="9" text-anchor="middle">Domain Synonyms + Suffixes</text>
+
+  <rect x="340" y="305" width="260" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="340" y="305" width="260" height="60" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="470" y="330" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">BM25 + Metadata Ranker</text>
+  <text x="470" y="346" fill="var(--text-muted)" font-size="9" text-anchor="middle">Text + Extracted Fields</text>
+
+  <!-- Data -->
+  <rect x="710" y="130" width="195" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="710" y="130" width="195" height="60" rx="6" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+  <text x="807" y="155" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">DMS Queries</text>
+  <text x="807" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">visible(user) · Approvals</text>
+
+  <rect x="710" y="220" width="195" height="55" rx="6" fill="var(--mask)"/>
+  <rect x="710" y="220" width="195" height="55" rx="6" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+  <text x="807" y="244" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Document.text + Meta</text>
+  <text x="807" y="260" fill="var(--text-muted)" font-size="9" text-anchor="middle">Dates · Amounts · Refs</text>
+
+  <rect x="710" y="305" width="195" height="60" rx="6" fill="var(--mask)"/>
+  <rect x="710" y="305" width="195" height="60" rx="6" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+  <text x="807" y="330" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">Auto-Classify</text>
+  <text x="807" y="346" fill="var(--text-muted)" font-size="9" text-anchor="middle">Tags + Document Type</text>
+
+  <g transform="translate(30, 415)">
+    <rect x="0" y="0" width="900" height="54" rx="8" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1"/>
+    <rect x="20" y="18" width="16" height="16" rx="3" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="44" y="30" fill="var(--text)" font-size="9">Quick Chips UI</text>
+    <rect x="190" y="18" width="16" height="16" rx="3" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="214" y="30" fill="var(--text)" font-size="9">Intent + Synonym + BM25</text>
+    <rect x="430" y="18" width="16" height="16" rx="3" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="454" y="30" fill="var(--text)" font-size="9">Structured DMS Queries</text>
+    <rect x="665" y="18" width="16" height="16" rx="3" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+    <text x="689" y="30" fill="var(--text)" font-size="9">Auto-Classify</text>
+  </g>
+
+  <text x="30" y="42" fill="var(--text)" font-size="16" font-weight="700">DocNexa-DMS — Bijili AI Enhancement Plan</text>
+  <text x="30" y="62" fill="var(--text-muted)" font-size="10">100% Pure Python · Intent Routing · Synonym/Stem Expansion · Auto-Type Classification</text>
+</svg>

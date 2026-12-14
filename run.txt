@@ -1,0 +1,55 @@
+DocNexa DMS - WINDOWS LOCAL RUN GUIDE
+
+Prerequisites
+- Python 3.12
+- Node.js 22 LTS
+- MySQL Server 8 and MySQL Workbench
+
+1. Create the database
+- Open database\setup.sql in MySQL Workbench.
+- Replace REPLACE_WITH_STRONG_PASSWORD with a strong password and run the script.
+- Use that same password for DB_PASSWORD in backend\.env.
+
+2. Configure the backend (run from the project root in PowerShell)
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+
+Edit backend\.env:
+- Set DB_PASSWORD to the MySQL password used above.
+- Replace DJANGO_SECRET_KEY with a unique secret. Generate one with:
+  python -c "import secrets; print(secrets.token_urlsafe(64))"
+- Keep DJANGO_DEBUG=true for localhost development only.
+
+Initialize the database and create an administrator:
+python manage.py check
+python manage.py makemigrations core
+python manage.py migrate
+python manage.py dms_index
+python manage.py dms_seed
+python manage.py createsuperuser
+
+3. Start the backend
+In the same terminal, with the virtual environment active:
+python manage.py runserver
+
+4. Start the frontend
+Open a second PowerShell terminal at the project root:
+cd frontend
+npm install
+npm run dev
+
+5. Start the document-processing worker
+Open a third PowerShell terminal at the project root:
+cd backend
+.\.venv\Scripts\Activate.ps1
+python manage.py dms_worker
+
+Open the frontend URL shown by Vite (default: http://localhost:5000)
+and sign in with the superuser created above.
+
+Stop each process with Ctrl+C in its terminal. Keep the backend, frontend,
+and worker terminals running while using the application.

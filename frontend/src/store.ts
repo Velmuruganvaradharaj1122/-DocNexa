@@ -1,0 +1,10 @@
+import {configureStore,createSlice} from '@reduxjs/toolkit';
+import {createApi,fetchBaseQuery} from '@reduxjs/toolkit/query/react';
+export type User={id:number;username:string;display_name:string;is_staff:boolean;is_superuser:boolean};
+const rawBaseQuery=fetchBaseQuery({baseUrl:'/api/v1/',credentials:'same-origin',prepareHeaders:h=>{const token=document.cookie.split('; ').find(x=>x.startsWith('csrftoken='))?.split('=')[1];if(token)h.set('X-CSRFToken',decodeURIComponent(token));return h}});
+const baseQuery:typeof rawBaseQuery=async(args,apiObj,extra)=>{const res=await rawBaseQuery(args,apiObj,extra);const url=typeof args==='string'?args:args.url;if(url!=='auth/me/'&&res.error&&(res.error.status===401||(res.error.status===403&&(res.error.data as any)?.detail==='Authentication credentials were not provided.')))apiObj.dispatch(api.util.invalidateTags(['Session']));return res};
+export const api=createApi({reducerPath:'api',baseQuery,tagTypes:['Data','Session'],endpoints:b=>({csrf:b.query<{csrfToken:string},void>({query:()=> 'auth/csrf/'}),me:b.query<User,void>({query:()=> 'auth/me/',providesTags:['Session']}),login:b.mutation<User,{username:string;password:string}>({query:body=>({url:'auth/login/',method:'POST',body}),invalidatesTags:['Session']}),logout:b.mutation<unknown,void>({query:()=>({url:'auth/logout/',method:'POST'}),invalidatesTags:['Session']}),read:b.query<any,string>({query:url=>url,providesTags:['Data']}),write:b.mutation<any,{url:string;method?:string;body?:any}>({query:({url,method='POST',body})=>({url,method,body}),invalidatesTags:['Data']})})});
+const ui=createSlice({name:'ui',initialState:{page:'Dashboard'},reducers:{navigate:(s,a)=>{s.page=a.payload}}});
+export const {navigate}=ui.actions;
+export const store=configureStore({reducer:{[api.reducerPath]:api.reducer,ui:ui.reducer},middleware:g=>g().concat(api.middleware)});
+export type RootState=ReturnType<typeof store.getState>;
