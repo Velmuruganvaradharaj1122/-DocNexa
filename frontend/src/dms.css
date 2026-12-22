@@ -3263,6 +3263,18 @@ tbody tr:hover {
   margin: 0;
 }
 
+@media (max-width: 950px) {
+  .sidebar-head {
+    flex-direction: column;
+    margin: 0 0 16px;
+  }
+
+  .sidebar-head .brand {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
+
 .sidebar-toggle {
   display: grid;
   place-items: center;
